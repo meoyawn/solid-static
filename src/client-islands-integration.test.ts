@@ -188,6 +188,7 @@ export default () => (
 )
 `,
     ),
+    writeFile(join(root, ".env"), "PUBLIC_SITE_LABEL=from-site-env\n"),
     writeFile(
       join(sourceDirectory, "source.svg"),
       '<svg xmlns="http://www.w3.org/2000/svg" width="8" height="4"><rect width="8" height="4" fill="black"/></svg>',
@@ -203,6 +204,7 @@ export default () => <ResponsiveImage alt="Fixture" src={source} width={4} heigh
       join(clientDirectory, "shared.ts"),
       `export const definedLabel = CLIENT_LABEL
 export const mode = import.meta.env.MODE
+export const siteLabel = import.meta.env.PUBLIC_SITE_LABEL
 export const transformedLabel = "__CLIENT_TRANSFORM__"
 export const sharedPayload = "shared dependency payload retained as one chunk"
 `,
@@ -210,23 +212,23 @@ export const sharedPayload = "shared dependency payload retained as one chunk"
     writeFile(
       join(clientDirectory, "alpha.tsx"),
       `import { render } from "@solidjs/web"
-import { definedLabel, mode, sharedPayload, transformedLabel } from "@client/shared.ts"
+import { definedLabel, mode, sharedPayload, siteLabel, transformedLabel } from "@client/shared.ts"
 import styles from "./alpha.module.css"
 
 const root = document.querySelector("#alpha")
 if (!(root instanceof HTMLElement)) throw new TypeError("Missing alpha root")
-render(() => <button class={styles.alpha}>{definedLabel}:{transformedLabel}:{mode}:alpha:{sharedPayload.length}</button>, root)
+render(() => <button class={styles.alpha}>{definedLabel}:{transformedLabel}:{mode}:{siteLabel}:alpha:{sharedPayload.length}</button>, root)
 `,
     ),
     writeFile(
       join(clientDirectory, "beta.tsx"),
       `import { render } from "@solidjs/web"
-import { definedLabel, mode, sharedPayload, transformedLabel } from "@client/shared.ts"
+import { definedLabel, mode, sharedPayload, siteLabel, transformedLabel } from "@client/shared.ts"
 import styles from "./beta.module.css"
 
 const root = document.querySelector("#beta")
 if (!(root instanceof HTMLElement)) throw new TypeError("Missing beta root")
-render(() => <button class={styles.beta}>{definedLabel}:{transformedLabel}:{mode}:beta:{sharedPayload.length}</button>, root)
+render(() => <button class={styles.beta}>{definedLabel}:{transformedLabel}:{mode}:{siteLabel}:beta:{sharedPayload.length}</button>, root)
 `,
     ),
     writeFile(
@@ -312,6 +314,7 @@ describe("client island output", () => {
         await build({
           base,
           build: { minify: false, outDir: outputDirectory },
+          envPrefix: "PUBLIC_",
           logLevel: "silent",
           plugins: [staticSitePlugins(matrixClientConfig(root))],
           root,
@@ -401,6 +404,7 @@ describe("client island output", () => {
         expect(sharedJavaScript).toContain('"defined"')
         expect(sharedJavaScript).toContain('"transformed"')
         expect(sharedJavaScript).toContain('"client-fixture"')
+        expect(sharedJavaScript).toContain('"from-site-env"')
         expect(sharedJavaScript).not.toContain("__CLIENT_TRANSFORM__")
         const plain = loadHtml(
           await readFile(join(outputDirectory, "plain/index.html"), "utf8"),

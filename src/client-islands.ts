@@ -274,10 +274,14 @@ export const createClientIslands = (
     }
 
     const clientBuild = clientConfig.build ?? {}
+    const envPrefix = clientConfig.envPrefix ?? resolvedConfig.envPrefix
     const result: unknown = await build({
       ...clientConfig,
       base: clientBase,
       configFile: false,
+      // Islands read the site's own environment, as its pages do.
+      envDir: clientConfig.envDir ?? resolvedConfig.envDir,
+      ...(envPrefix === undefined ? {} : { envPrefix }),
       logLevel: clientConfig.logLevel ?? resolvedConfig.logLevel ?? "info",
       mode: clientConfig.mode ?? resolvedConfig.mode,
       publicDir: false,
