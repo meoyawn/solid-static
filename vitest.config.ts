@@ -7,6 +7,8 @@ export default defineConfig({
   // @solidjs/vite-plugin applies browser resolve conditions to tests unless the environment is explicitly node.
   test: {
     environment: "node",
+    // The module cache keeps each source's resolved dependency paths until node_modules is deleted, and aube relinks dependencies without deleting it, so tests would keep running a replaced version.
+    fsModuleCache: false,
     server: {
       deps: {
         // A production build imports its generated SSR module natively; inlining it would make Vitest re-transform the whole bundle.
