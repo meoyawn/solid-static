@@ -5,5 +5,16 @@ import { renderJsx } from "./src/render-jsx.ts"
 export default defineConfig({
   plugins: [renderJsx(), solid({ ssr: true, refresh: false })],
   // @solidjs/vite-plugin applies browser resolve conditions to tests unless the environment is explicitly node.
-  test: { environment: "node" },
+  test: {
+    environment: "node",
+    server: {
+      deps: {
+        // A production build imports its generated SSR module natively; inlining it would make Vitest re-transform the whole bundle.
+        external: [
+          /\/node_modules\//,
+          /\/\.solid-static-render-[^/]+\/entry\.mjs$/,
+        ],
+      },
+    },
+  },
 })

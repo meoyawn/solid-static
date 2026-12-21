@@ -44,6 +44,18 @@ describe("development reloads", () => {
         root,
         server: { host: "127.0.0.1", port: 0 },
         plugins: [
+          {
+            // The test reads server-rendered pages only, so pre-bundling the browser's dependencies would compete with its renders.
+            name: "skip-client-dependency-optimizer",
+            configEnvironment(name, config) {
+              if (name === "client")
+                config.optimizeDeps = {
+                  ...config.optimizeDeps,
+                  include: [],
+                  noDiscovery: true,
+                }
+            },
+          },
           staticSite({
             collections: {},
             i18n: {
