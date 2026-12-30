@@ -1,6 +1,9 @@
 # Aube owns installation; Moon runs explicit commands with the system Node.js.
+# Moon 2.5 looks for its plugins at ghcr.io/moonrepo, which became ghcr.io/titon.
 javascript:
+  plugin: registry://ghcr.io/titon/javascript_toolchain:1.3.1
   inferTasksFromScripts: false
   syncPackageManagerField: false
   syncProjectWorkspaceDependencies: false
-node: {}
+node:
+  plugin: registry://ghcr.io/titon/node_toolchain:1.0.4
