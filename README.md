@@ -389,7 +389,7 @@ HTML/Markdown serialization.
 
 ## Development and CI
 
-Install Node.js 24, Aube 2.5.1, Vite 8.3.5, and Moon 2.5.5, then run:
+Install Node.js 24, Aube 2.10.1, and Moon 2.6.10, then run:
 
 ```sh
 aube install --frozen-lockfile
@@ -407,7 +407,7 @@ page-specific styles, shared chunks, and root, relative, subpath, and CDN bases.
 Development tests request Vite's HTML and transformed assets directly over HTTP.
 Each fixture owns its temporary files and ephemeral ports.
 
-Moon 2.5.5 has no native Aube package-manager integration. Tasks in `moon.yml`
+Moon has no native Aube package-manager integration. Tasks in `moon.yml`
 invoke `aube exec` explicitly, and installation remains a separate setup step.
 The JavaScript and Node toolchains provide project metadata and use the system
 Node.js without installing another package manager or Node version.

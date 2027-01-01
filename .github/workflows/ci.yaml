@@ -26,12 +26,12 @@ jobs:
           node-version: "24"
       - uses: jdx/aube-action@v1
         with:
-          version: "2.5.1"
+          version: "2.10.1"
           run-install: true
           cache: true
       - uses: moonrepo/setup-toolchain@v0
         with:
-          moon-version: "2.5.5"
+          moon-version: "2.6.10"
       - name: Check affected tasks
         id: ci
         run: moon ci
